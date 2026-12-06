@@ -31,3 +31,22 @@ class KeyValueStore:
 4. Can all operations be performed in O(1) time?
 5. How would you make the implementation thread-safe?
 6. How would you maintain accuracy at subsecond granularity?
+
+## Solutions
+
+There are three main approaches to all this.
+
+- bucket counts
+  - since it's 5 minutes, put 300 ( 1 for each second) sized array
+  - if req at at time t seconds, mark current time of slot t%300 to be t, if it's already t, increase it
+  - the idea is ifor 5 minutes, if it's the same second it will go to the same slot
+  - then a qps is just O(300)
+
+- deque
+  - sorted by times
+  - at any query, pop from the head so make the range valid
+  - note that "amortised" it's still O(1)
+- sorted array ( or even better, a ring buffer )
+  - lazy compaction ( delete when half of range is bad ) can improve average performance but have larger tail latency
+
+Favor either the deque or the bucket counts approach.
