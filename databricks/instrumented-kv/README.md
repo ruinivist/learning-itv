@@ -31,6 +31,7 @@ class KeyValueStore:
 4. Can all operations be performed in O(1) time?
 5. How would you make the implementation thread-safe?
 6. How would you maintain accuracy at subsecond granularity?
+7. Extension to a distributed system?
 
 ## Solutions
 
