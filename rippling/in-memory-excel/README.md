@@ -76,3 +76,8 @@ get_cell("A3")  # 45
   - Cells
   - Parser
   - Graph
+- how to store `A1 + 5 - B2`?
+  - if you store it as tuples of (sign, constant/reference), because then you can just have the decomposed into a constant
+    term and a list of references, when you need the result, sum over everything
+- if a cell is not cached, all its deps MUST be non cached, use that invariant to optimise
+  - except the VERY first cell, there YOU are MAKING it non cached so you must recurse one level deep
